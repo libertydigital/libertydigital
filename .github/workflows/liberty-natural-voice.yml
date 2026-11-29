@@ -1,0 +1,42 @@
+name: Liberty natural voice narration
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/liberty-natural-voice.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  speech:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: video-worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip --onnxruntime-node-install=skip
+      - name: Ensure FFmpeg is installed
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version | head -1
+      - name: Synthesize natural 60 second commercial narration
+        env:
+          KOKORO_VOICE: bf_emma
+          KOKORO_SPEED: "0.98"
+        run: node scripts/render-natural-voice.mjs
+      - name: Downloadable voice track
+        uses: actions/upload-artifact@v4
+        with:
+          name: liberty-natural-voice-2026-11-29
+          path: video-worker/liberty-natural-voice.mp3
+          if-no-files-found: error
+          retention-days: 30
