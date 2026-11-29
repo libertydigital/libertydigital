@@ -1,0 +1,12 @@
+import {readFile} from "node:fs/promises";
+import {resolve} from "node:path";
+import {generateNarration} from "../kokoro.mjs";
+import {probeDurationSeconds,verifyAudioHasSound} from "../audio.mjs";
+const root=resolve(import.meta.dirname,"..");
+const text=await readFile(resolve(root,"campaigns/2026-11-29-natural-voice-script.txt"),"utf8");
+const output=resolve(root,"liberty-natural-voice.mp3");
+await generateNarration({text,outputPath:output});
+const duration=await probeDurationSeconds(output);
+await verifyAudioHasSound(output);
+if(duration<35||duration>70)throw new Error("Voice duration outside acceptable commercial range: "+duration);
+console.log("NATURAL_VOICE_PASS",JSON.stringify({duration,voice:process.env.KOKORO_VOICE,words:text.trim().split(/\s+/).length}));
