@@ -17,7 +17,10 @@ type SupabaseAdminCompat = {
     password: string;
     email_confirm?: boolean;
     user_metadata?: Record<string, unknown>;
-  }) => Promise<{ error: { message?: string } | null }>;
+  }) => Promise<{
+    data: { user: { id: string } | null };
+    error: { message?: string } | null;
+  }>;
   deleteUser: (
     id: string,
     shouldSoftDelete?: boolean,

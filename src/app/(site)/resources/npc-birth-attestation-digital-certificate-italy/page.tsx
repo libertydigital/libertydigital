@@ -8,7 +8,7 @@ import { buildPageMetadata } from "@/lib/seo";
 
 const guide: GrowthGuideContent = {
   slug: "npc-birth-attestation-digital-certificate-italy",
-  title: "NPC Birth Attestation & Digital Birth Certificate: Guide for Nigerians in Italy",
+  title: "NPC Birth Attestation & Digital Certificate in Italy",
   description:
     "Understand the current NPC birth attestation, child birth registration and digital certificate reissuance routes before you apply from Italy.",
   excerpt:
@@ -116,7 +116,7 @@ const guide: GrowthGuideContent = {
 };
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "NPC Birth Attestation & Digital Certificate Italy",
+  title: "NPC Birth Certificate in Italy",
   description: guide.description,
   path: `/resources/${guide.slug}`,
   type: "article",

@@ -74,6 +74,17 @@ model Lead {
   @@index([createdAt(sort: Desc)])
 }
 
+/// Supabase's auth API strips reserved user_metadata keys, so admin access is
+/// granted here instead of in the auth record.
+model AdminUser {
+  id         String   @id @default(cuid())
+  supabaseId String   @unique
+  email      String
+  createdAt  DateTime @default(now())
+
+  @@index([email])
+}
+
 model LeadNote {
   id        String   @id @default(cuid())
   leadId    String

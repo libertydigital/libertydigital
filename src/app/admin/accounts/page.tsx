@@ -1,5 +1,6 @@
 import { AdminAccountManagement } from "@/components/admin/admin-account-management";
-import { isAdminUserRecord, requireAdminUser } from "@/lib/auth";
+import { requireAdminUser } from "@/lib/auth";
+import { getPrisma } from "@/lib/prisma";
 import {
   getSupabaseAdminAuth,
   type SupabaseAdminUser,
@@ -19,8 +20,14 @@ export default async function AdminAccountsPage() {
     lastSignInAt: string | null;
   };
 
+  const grantedIds = new Set(
+    (await getPrisma().adminUser.findMany({ select: { supabaseId: true } })).map(
+      (record) => record.supabaseId,
+    ),
+  );
+
   const accounts = (data?.users ?? [])
-    .filter((user: SupabaseAdminUser) => isAdminUserRecord(user))
+    .filter((user: SupabaseAdminUser) => grantedIds.has(user.id))
     .map((user: SupabaseAdminUser) => ({
       id: user.id,
       email: user.email ?? "No email available",

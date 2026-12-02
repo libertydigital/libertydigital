@@ -24,7 +24,7 @@ const OFFICIAL_VERIFICATION_NOTE =
 export const GUIDES: Guide[] = [
   {
     slug: "nigerian-passport-support-rome",
-    title: "Nigerian Passport Support in Rome: What to Prepare Before Your Appointment",
+    title: "Nigerian Passport Support in Rome",
     description:
       "Use this practical preparation guide to organise your Nigerian passport documents before an appointment in Rome.",
     excerpt:
@@ -94,7 +94,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "bvn-support-italy",
-    title: "BVN Support in Italy: What to Organise Before You Start",
+    title: "BVN Support in Italy",
     description:
       "Prepare your Bank Verification Number support request in Italy with a clear identity-record checklist.",
     excerpt:
@@ -164,7 +164,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "nin-document-support-rome",
-    title: "NIN Document Support in Rome: Prepare Your Details Before the Next Step",
+    title: "NIN Document Support in Rome",
     description:
       "A practical guide for organising National Identification Number supporting documents in Rome.",
     excerpt:
@@ -231,7 +231,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "nigerian-embassy-document-legalization-rome",
-    title: "Nigerian Embassy Document Legalization in Rome: Preparation Checklist",
+    title: "Embassy Document Legalization Rome",
     description:
       "Prepare documents for a Nigerian Embassy legalization journey in Rome with a clear, authority-aware checklist.",
     excerpt:

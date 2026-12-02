@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 import { hasAdminEmailAllowlist, isAllowedAdminEmail, requireAdminUser } from "@/lib/auth";
+import { getPrisma } from "@/lib/prisma";
 import { getSupabaseAdminAuth } from "@/lib/supabase/admin";
 import { adminAccountCreateSchema, adminAccountDeleteSchema } from "@/lib/validations";
 
@@ -37,21 +38,22 @@ export async function createAdminAccountAction(
 
   const supabaseAdmin = getSupabaseAdminAuth();
   try {
-    const { error } = await supabaseAdmin.createUser({
+    const { data, error } = await supabaseAdmin.createUser({
       email: parsed.data.email,
       password: parsed.data.password,
       email_confirm: true,
-      user_metadata: {
-        admin_access: true,
-      },
     });
 
-    if (error) {
+    if (error || !data.user) {
       return {
         success: false,
         message: "Unable to create admin account right now.",
       };
     }
+
+    await getPrisma().adminUser.create({
+      data: { supabaseId: data.user.id, email: parsed.data.email },
+    });
   } catch {
     return {
       success: false,
@@ -103,6 +105,8 @@ export async function deleteAdminAccountAction(
         message: "Unable to remove admin account right now.",
       };
     }
+
+    await getPrisma().adminUser.deleteMany({ where: { supabaseId: parsed.data.userId } });
   } catch {
     return {
       success: false,

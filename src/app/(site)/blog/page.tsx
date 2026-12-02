@@ -7,7 +7,7 @@ import {buildPageMetadata,createWebPageSchema} from "@/lib/seo";
 
 export const dynamic="force-dynamic";
 export const metadata:Metadata=buildPageMetadata({
-  title:"Blog | Nigerian Document Support in Italy",
+  title:"Blog: Nigerian Document Support Rome",
   description:"Practical Nigerian passport, NIN, BVN and document-preparation articles for people in Italy.",
   path:"/blog",
 });

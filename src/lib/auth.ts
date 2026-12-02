@@ -2,21 +2,16 @@ import "server-only";
 
 import { redirect } from "next/navigation";
 
+import { getPrisma } from "@/lib/prisma";
 import { getSupabaseServerClient } from "@/lib/supabase/server";
 
 type SupabaseAuthCompat = {
   getUser: () => Promise<{ data: { user: unknown | null } }>;
 };
 
-type SupabaseUserMetadata = {
-  admin_access?: unknown;
-};
-
-type AdminUser = {
+type SupabaseUserRecord = {
   id: string;
   email?: string | null;
-  user_metadata?: SupabaseUserMetadata | null;
-  app_metadata?: SupabaseUserMetadata | null;
 };
 
 const ADMIN_ALLOWED_EMAILS = new Set(
@@ -38,19 +33,19 @@ export function isAllowedAdminEmail(email: string | null | undefined) {
   return ADMIN_ALLOWED_EMAILS.has(email.trim().toLowerCase());
 }
 
-export function isAdminUserRecord(user: AdminUser | null | undefined) {
-  if (!user?.id) {
+/** Admin access comes from the AdminUser table, never auth metadata: Supabase
+ *  strips reserved keys such as admin_access, so a metadata flag is not grantable. */
+export async function isAdminUserId(supabaseUserId: string | null | undefined) {
+  if (!supabaseUserId) {
     return false;
   }
 
-  if (hasAdminEmailAllowlist()) {
-    return isAllowedAdminEmail(user.email);
-  }
+  const existing = await getPrisma().adminUser.findUnique({
+    where: { supabaseId: supabaseUserId },
+    select: { id: true },
+  });
 
-  return (
-    user.user_metadata?.admin_access === true ||
-    user.app_metadata?.admin_access === true
-  );
+  return existing !== null;
 }
 
 export async function getOptionalAdminUser() {
@@ -59,9 +54,26 @@ export async function getOptionalAdminUser() {
   const {
     data: { user },
   } = await auth.getUser();
-  const typedUser = (user as AdminUser | null) ?? null;
+  const typedUser = (user as SupabaseUserRecord | null) ?? null;
 
-  return isAdminUserRecord(typedUser) ? typedUser : null;
+  if (!typedUser?.id) {
+    return null;
+  }
+
+  if (!hasAdminEmailAllowlist()) {
+    // Fail closed: without an allowlist there is no way to grant admin access.
+    return null;
+  }
+
+  if (!isAllowedAdminEmail(typedUser.email)) {
+    return null;
+  }
+
+  if (!(await isAdminUserId(typedUser.id))) {
+    return null;
+  }
+
+  return { id: typedUser.id, email: typedUser.email ?? null };
 }
 
 export async function requireAdminUser() {

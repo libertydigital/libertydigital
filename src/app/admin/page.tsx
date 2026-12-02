@@ -45,9 +45,9 @@ export default async function AdminDashboardPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-white/72">
             Admin overview
           </p>
-          <h2 className="mt-4 font-serif text-4xl font-semibold text-white">
+          <h1 className="mt-4 font-serif text-4xl font-semibold text-white">
             Good morning, keep every request moving
-          </h2>
+          </h1>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-white/78">
             Track incoming service forms, spot stalled document requests, and move directly into the lead record that needs attention next.
           </p>

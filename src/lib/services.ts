@@ -368,7 +368,7 @@ export const SERVICES: ServiceContent[] = [
     highlight: "Strategic Legal Preparation",
   },
   {
-    title: "National Identification Number (NIN) Support in Rome",
+    title: "NIN Support in Rome",
     slug: "national-identification-number",
     shortLabel: "NIN",
     price: 100,
@@ -943,7 +943,7 @@ export const SERVICES: ServiceContent[] = [
     highlight: "Travel document guidance",
   },
   {
-    title: "National Population Commission Digital Certificate",
+    title: "NPC Digital Birth Certificate",
     slug: "national-population-commission-digital-certificate",
     shortLabel: "NPC Certificate",
     price: 30,
