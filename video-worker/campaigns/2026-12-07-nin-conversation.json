@@ -1,7 +1,7 @@
 {
   "title": "NIN two-person conversation",
   "hook": "Need help sorting out your NIN?",
-  "durationSeconds": 43,
+  "durationSeconds": 44,
   "scenes": [
     {
       "speaker": "A",
@@ -36,10 +36,10 @@
     {
       "speaker": "B",
       "visual": "speaker-b",
-      "seconds": 9,
+      "seconds": 10,
       "voice": "en-NG-AbeoNeural",
-      "speechText": "Not at all. They also help with Nigerian passport applications and renewals, B V N, eVisa support, affidavits, document legalisation and document preparation.",
-      "dialogue": "Not at all. They also help with Nigerian passport applications and renewals, BVN, eVisa support, affidavits, document legalisation and document preparation.",
+      "speechText": "They also assist with Nigerian passport applications and renewals, B V N, eVisa, affidavits, document legalisation and document preparation.",
+      "dialogue": "They also assist with Nigerian passport applications and renewals, BVN, eVisa, affidavits, document legalisation and document preparation.",
       "caption": "They also support passports, BVN, eVisa, affidavits, legalisation and document preparation.",
       "mediaId": "office-consultation"
     },
