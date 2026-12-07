@@ -1,6 +1,8 @@
 import React from "react";
 import {Composition} from "remotion";
 import {LibertyShort, type VideoProps} from "./short";
+import {NinConversation} from "./NinConversation";
+import conversation from "../campaigns/2026-12-07-nin-conversation.json" with {type:"json"};
 
 const initial:VideoProps={
   hook:"3 document-preparation mistakes to avoid",
@@ -13,9 +15,14 @@ const initial:VideoProps={
     {caption:"Need preparation support in Italy? Ask Liberty Digital. Confirm current official rules.",visual:"cta",seconds:6},
   ],
 };
-export const VideoRoot=()=> <Composition id="LibertyShort" component={LibertyShort}
+export const VideoRoot=()=> <>
+  <Composition id="NinConversation" component={NinConversation} width={1080} height={1920} fps={30}
+    durationInFrames={conversation.durationSeconds*30}
+    defaultProps={{hook:conversation.hook,durationSeconds:conversation.durationSeconds,scenes:conversation.scenes}} />
+  <Composition id="LibertyShort" component={LibertyShort}
   width={1080} height={1920} fps={30} durationInFrames={960}
   defaultProps={initial} calculateMetadata={({props})=>({
     durationInFrames:Math.round(props.durationSeconds*30),
     props,
-  })}/>;
+  })}/>
+</>;
