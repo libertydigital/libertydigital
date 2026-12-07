@@ -1,7 +1,7 @@
 import React from "react";
 import {Composition} from "remotion";
 import {LibertyShort, type VideoProps} from "./short";
-import {NinConversation} from "./NinConversation";
+import {NinConversation, type ConversationProps} from "./NinConversation";
 import conversation from "../campaigns/2026-12-07-nin-conversation.json" with {type:"json"};
 
 const initial:VideoProps={
@@ -18,7 +18,7 @@ const initial:VideoProps={
 export const VideoRoot=()=> <>
   <Composition id="NinConversation" component={NinConversation} width={1080} height={1920} fps={30}
     durationInFrames={conversation.durationSeconds*30}
-    defaultProps={{hook:conversation.hook,durationSeconds:conversation.durationSeconds,scenes:conversation.scenes}} />
+    defaultProps={{hook:conversation.hook,durationSeconds:conversation.durationSeconds,scenes:conversation.scenes as ConversationProps["scenes"]}} />
   <Composition id="LibertyShort" component={LibertyShort}
   width={1080} height={1920} fps={30} durationInFrames={960}
   defaultProps={initial} calculateMetadata={({props})=>({
