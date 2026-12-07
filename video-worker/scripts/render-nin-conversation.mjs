@@ -1,6 +1,5 @@
-import {copyFile,mkdir,readFile,rm,writeFile} from "node:fs/promises";
+import {mkdir,readFile,rm,writeFile} from "node:fs/promises";
 import {resolve,join} from "node:path";
-import {spawn} from "node:child_process";
 import {promisify} from "node:util";
 import {execFile} from "node:child_process";
 import {generateTimedSceneNarration} from "../kokoro.mjs";
@@ -8,7 +7,6 @@ import {createAmbientMusic,probeDurationSeconds,verifyAudioHasSound,verifyRender
 import {stageApprovedMedia} from "../media.mjs";
 
 const root=resolve(import.meta.dirname,"..");
-const repoRoot=resolve(root,"..");
 const campaign=JSON.parse(await readFile(resolve(root,"campaigns/2026-12-07-nin-conversation.json"),"utf8"));
 const publicDir=resolve(root,"public");
 const output=resolve(root,"liberty-nin-conversation.mp4");
