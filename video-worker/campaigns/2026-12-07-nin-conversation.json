@@ -1,0 +1,61 @@
+{
+  "title": "NIN two-person conversation",
+  "hook": "Need help sorting out your NIN?",
+  "durationSeconds": 43,
+  "scenes": [
+    {
+      "speaker": "A",
+      "visual": "speaker-a",
+      "seconds": 7,
+      "voice": "af_heart",
+      "dialogue": "Please, do you know how I can get my NIN sorted out? I’m not sure where to begin.",
+      "caption": "How can I get my NIN sorted out?",
+      "mediaId": "office-consultation"
+    },
+    {
+      "speaker": "B",
+      "visual": "speaker-b",
+      "seconds": 8,
+      "voice": "am_michael",
+      "dialogue": "You can speak to Liberty Digital Consulting. They help Nigerians in Italy with NIN-related document support and guidance.",
+      "caption": "Liberty Digital can guide you through the process.",
+      "mediaId": "office-consultation"
+    },
+    {
+      "speaker": "A",
+      "visual": "speaker-a",
+      "seconds": 3,
+      "voice": "af_heart",
+      "dialogue": "Oh, is that all they do?",
+      "caption": "Is that all they do?",
+      "mediaId": "office-consultation"
+    },
+    {
+      "speaker": "B",
+      "visual": "speaker-b",
+      "seconds": 9,
+      "voice": "am_michael",
+      "dialogue": "Not at all. They also help with Nigerian passport applications and renewals, BVN, eVisa support, affidavits, document legalisation and document preparation.",
+      "caption": "They also support passports, BVN, eVisa, affidavits, legalisation and document preparation.",
+      "mediaId": "office-consultation"
+    },
+    {
+      "speaker": "A",
+      "visual": "speaker-a",
+      "seconds": 6,
+      "voice": "af_heart",
+      "dialogue": "That could save me a lot of running around. How do I contact them?",
+      "caption": "That could save me a lot of running around.",
+      "mediaId": "office-consultation"
+    },
+    {
+      "speaker": "B",
+      "visual": "speaker-b",
+      "seconds": 10,
+      "voice": "am_michael",
+      "dialogue": "Just message Liberty Digital Consulting. Explain what document you need, and they’ll guide you on the next steps. Confirm the current requirements for your case.",
+      "caption": "Message Liberty Digital Consulting to discuss your next steps.",
+      "mediaId": "office-consultation"
+    }
+  ]
+}
