@@ -22,7 +22,7 @@ A vertical video structured as a natural conversation. Person 1 asks how to sort
 - Added tests for correct speaker voice routing and rejection of unsupported voice IDs.
 - Added the `NinConversation` Remotion composition and campaign storyboard.
 - Added a campaign renderer that stages approved repository media, generates two voices and an original music bed, renders a 1080x1920 MP4, and checks duration, dimensions and audible audio.
-- Added a GitHub Actions workflow that runs tests, type-checks, renders the video and uploads the MP4 artifact. It is scoped to this feature branch and manual dispatch only.
+- Added a GitHub Actions workflow that runs tests, type-checks, renders the video and uploads the MP4 artifact. It runs on feature-branch pushes and also supports manual dispatch; it has no deployment or social-publishing steps.
 - Added design and implementation plan documents.
 
 ## Safety and release boundaries
@@ -33,8 +33,9 @@ A vertical video structured as a natural conversation. Person 1 asks how to sort
 - The video uses a speaker-focused conversational treatment; it does not claim frame-accurate lip-sync.
 
 ## Verification
-- Pending GitHub Actions results for the renderer tests, TypeScript check, Remotion composition discovery and MP4 render.
-- Do not merge until the renderer checks and artifact validation complete.
+- The connected GitHub Actions status lookup returned no workflow runs for the latest feature-branch commit. The workflow file is present, but its test/render job has not been independently observed running.
+- The renderer tests, TypeScript check, Remotion composition discovery and MP4 artifact validation remain unverified.
+- Do not merge until the workflow has run successfully and the MP4 artifact is inspected.
 - After merge, delete the feature branch. Do not deploy the website without separate owner approval.
 
 ## Artifact
