@@ -1,5 +1,10 @@
 name: NIN conversation video CI
 on:
+  push:
+    branches: ["video/nin-two-person-conversation"]
+    paths:
+      - "video-worker/**"
+      - ".github/workflows/nin-conversation-ci.yml"
   pull_request:
     branches: [main]
     paths:
