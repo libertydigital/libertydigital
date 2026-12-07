@@ -8,34 +8,35 @@ Pull request: #10
 ## Requested outcome
 A vertical video structured as a natural conversation. Person 1 asks how to sort out their Nigerian NIN. Person 2 recommends Liberty Digital Consulting and lists its additional document services.
 
-## Dialogue and structure
-- Six alternating dialogue turns, approximately 43 seconds total.
-- Person 1 voice: Kokoro `af_heart`.
-- Person 2 voice: Kokoro `am_michael`.
-- Every dialogue turn is synthesized independently and padded to its own scene duration so speaker changes and visuals remain aligned.
-- The video composition presents a speaker label, dialogue caption and speaker-focused treatment for each turn.
+## Dialogue and production
+- Six alternating dialogue turns, 43 seconds total.
+- Speaker A uses Microsoft Edge Neural voice `en-NG-EzinneNeural` (Nigerian English, female).
+- Speaker B uses Microsoft Edge Neural voice `en-NG-AbeoNeural` (Nigerian English, male).
+- The spoken text spells out N-I-N and B-V-N while captions retain their standard abbreviations.
+- Each turn is synthesized separately and padded to its scene duration.
 - Other services mentioned: Nigerian passport applications/renewals, BVN, eVisa support, affidavits, document legalisation and document preparation.
 - Final line asks viewers to message Liberty Digital and confirm current requirements for their case.
 
 ## Implemented
-- Added per-scene Kokoro voice selection with validation while retaining the existing default voice for legacy jobs.
-- Added tests for correct speaker voice routing and rejection of unsupported voice IDs.
 - Added the `NinConversation` Remotion composition and campaign storyboard.
-- Added a campaign renderer that stages approved repository media, generates two voices and an original music bed, renders a 1080x1920 MP4, and checks duration, dimensions and audible audio.
-- Added a GitHub Actions workflow that runs tests, type-checks, renders the video and uploads the MP4 artifact. It runs on feature-branch pushes and also supports manual dispatch; it has no deployment or social-publishing steps.
-- Added design and implementation plan documents.
+- Added scene-aligned speech generation with two distinct Nigerian English neural voices.
+- Added original background music, captions, speaker labels and a 1080x1920 renderer.
+- Added validation for scene durations, supported voices, MP4 dimensions, duration and audible audio.
+- Added a GitHub Actions workflow that tests, type-checks, renders and uploads the MP4 artifact. No deployment or social publishing steps exist.
+- The Kokoro phonemizer runtime repeatedly exited with code 7 on Node 20 and 22; the campaign renderer was switched to the free Microsoft Edge Neural TTS endpoint to avoid that runtime failure.
 
 ## Safety and release boundaries
 - No Vercel deployment or preview deployment.
 - No website content or application changes.
 - No social publishing.
 - No government affiliation or guaranteed outcome claims.
-- The video uses a speaker-focused conversational treatment; it does not claim frame-accurate lip-sync.
+- Speaker-focused conversational visuals are used; no claim of frame-accurate lip-sync.
 
 ## Verification
-- The connected GitHub Actions status lookup returned no workflow runs for the latest feature-branch commit. The workflow file is present, but its test/render job has not been independently observed running.
-- The renderer tests, TypeScript check, Remotion composition discovery and MP4 artifact validation remain unverified.
-- Do not merge until the workflow has run successfully and the MP4 artifact is inspected.
+- The separate NIN video CI workflow passed, including all 29 tests and TypeScript checks.
+- The first two MP4 renders failed in the Kokoro phonemizer runtime (exit code 7).
+- The Edge Neural TTS renderer run is required to verify the new speech backend and produce the final artifact.
+- Do not merge until the MP4 workflow completes successfully and the artifact is inspected.
 - After merge, delete the feature branch. Do not deploy the website without separate owner approval.
 
 ## Artifact

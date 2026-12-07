@@ -7,7 +7,8 @@
       "speaker": "A",
       "visual": "speaker-a",
       "seconds": 7,
-      "voice": "af_heart",
+      "voice": "en-NG-EzinneNeural",
+      "speechText": "Please, do you know how I can get my N. I. N. sorted out? I am not sure where to begin.",
       "dialogue": "Please, do you know how I can get my NIN sorted out? I’m not sure where to begin.",
       "caption": "How can I get my NIN sorted out?",
       "mediaId": "office-consultation"
@@ -16,7 +17,8 @@
       "speaker": "B",
       "visual": "speaker-b",
       "seconds": 8,
-      "voice": "am_michael",
+      "voice": "en-NG-AbeoNeural",
+      "speechText": "You can speak to Liberty Digital Consulting. They help Nigerians in Italy with N. I. N. related document support and guidance.",
       "dialogue": "You can speak to Liberty Digital Consulting. They help Nigerians in Italy with NIN-related document support and guidance.",
       "caption": "Liberty Digital can guide you through the process.",
       "mediaId": "office-consultation"
@@ -25,7 +27,8 @@
       "speaker": "A",
       "visual": "speaker-a",
       "seconds": 3,
-      "voice": "af_heart",
+      "voice": "en-NG-EzinneNeural",
+      "speechText": "Oh, is that all they do?",
       "dialogue": "Oh, is that all they do?",
       "caption": "Is that all they do?",
       "mediaId": "office-consultation"
@@ -34,7 +37,8 @@
       "speaker": "B",
       "visual": "speaker-b",
       "seconds": 9,
-      "voice": "am_michael",
+      "voice": "en-NG-AbeoNeural",
+      "speechText": "Not at all. They also help with Nigerian passport applications and renewals, B V N, eVisa support, affidavits, document legalisation and document preparation.",
       "dialogue": "Not at all. They also help with Nigerian passport applications and renewals, BVN, eVisa support, affidavits, document legalisation and document preparation.",
       "caption": "They also support passports, BVN, eVisa, affidavits, legalisation and document preparation.",
       "mediaId": "office-consultation"
@@ -43,7 +47,8 @@
       "speaker": "A",
       "visual": "speaker-a",
       "seconds": 6,
-      "voice": "af_heart",
+      "voice": "en-NG-EzinneNeural",
+      "speechText": "That could save me a lot of running around. How do I contact them?",
       "dialogue": "That could save me a lot of running around. How do I contact them?",
       "caption": "That could save me a lot of running around.",
       "mediaId": "office-consultation"
@@ -52,7 +57,8 @@
       "speaker": "B",
       "visual": "speaker-b",
       "seconds": 10,
-      "voice": "am_michael",
+      "voice": "en-NG-AbeoNeural",
+      "speechText": "Just message Liberty Digital Consulting. Explain what document you need, and they will guide you on the next steps. Confirm the current requirements for your case.",
       "dialogue": "Just message Liberty Digital Consulting. Explain what document you need, and they’ll guide you on the next steps. Confirm the current requirements for your case.",
       "caption": "Message Liberty Digital Consulting to discuss your next steps.",
       "mediaId": "office-consultation"
