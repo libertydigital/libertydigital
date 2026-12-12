@@ -8,7 +8,7 @@
   "scenes": [
     {
       "id": "hook",
-      "seconds": 7,
+      "seconds": 8,
       "visual": "hook",
       "narration": "Need help with a document? Request assistance through Liberty Digital Consulting and follow your request online.",
       "caption": "Need help with a document? Request assistance through Liberty Digital Consulting and follow your request online."
@@ -24,8 +24,8 @@
       "id": "reference",
       "seconds": 8,
       "visual": "reference",
-      "narration": "After you submit, you receive a unique L D C tracking reference. Keep that reference safe because you will need it again.",
-      "caption": "After you submit, you receive a unique L D C tracking reference. Keep that reference safe because you will need it again."
+      "narration": "After submission, you receive an L D C tracking reference. Keep it safe; you will need it to check progress.",
+      "caption": "After submission, you receive an L D C tracking reference. Keep it safe; you will need it to check progress."
     },
     {
       "id": "tracking",
@@ -43,10 +43,10 @@
     },
     {
       "id": "whatsapp",
-      "seconds": 7,
+      "seconds": 6,
       "visual": "whatsapp",
-      "narration": "For updates, look at the moving banner at the top of the website and tap Join channel to open our official WhatsApp channel.",
-      "caption": "For updates, look at the moving banner at the top of the website and tap Join channel to open our official WhatsApp channel."
+      "narration": "At the top, tap the moving banner's Join channel link to open our official WhatsApp channel.",
+      "caption": "At the top, tap the moving banner's Join channel link to open our official WhatsApp channel."
     },
     {
       "id": "end-card",

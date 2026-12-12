@@ -28,7 +28,7 @@ test("campaign accurately explains tracking lookup and privacy without unsupport
   for(const phrase of ["same phone number","tracking reference","public update","illustrative","join channel","estimated timeline"]) {
     assert.ok(script.includes(phrase),`Missing required detail: ${phrase}`);
   }
-  for(const phrase of ["guaranteed approval","guaranteed in 24 hours","instant processing","real customer record"]) {
+  for(const phrase of ["guaranteed approval","guaranteed in 24 hours","instant processing","approved request"]) {
     assert.ok(!script.includes(phrase),`Unsupported claim found: ${phrase}`);
   }
 });
