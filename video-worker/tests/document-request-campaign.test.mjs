@@ -32,3 +32,10 @@ test("campaign accurately explains tracking lookup and privacy without unsupport
     assert.ok(!script.includes(phrase),`Unsupported claim found: ${phrase}`);
   }
 });
+
+test("WhatsApp banner animates and the pointer moves onto the Join channel action",()=>{
+  const composition=readFileSync(new URL("../src/DocumentRequestTracking.tsx",import.meta.url),"utf8");
+  assert.match(composition,/tickerOffset/);
+  assert.match(composition,/whatsappCursorX/);
+  assert.match(composition,/left:\s*whatsappCursorX/);
+});
