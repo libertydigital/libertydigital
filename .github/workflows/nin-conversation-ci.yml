@@ -1,0 +1,36 @@
+name: NIN conversation video CI
+on:
+  push:
+    branches: ["video/nin-two-person-conversation"]
+    paths:
+      - "video-worker/**"
+      - ".github/workflows/nin-conversation-ci.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "video-worker/**"
+      - ".github/workflows/nin-conversation-ci.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  renderer:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: video-worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip --onnxruntime-node-install=skip
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - name: Run renderer tests
+        run: npm test
+      - name: Type-check Remotion compositions
+        run: npx tsc --noEmit
+      - name: Discover Remotion compositions
+        run: npx remotion compositions src/index.ts

@@ -1,0 +1,40 @@
+import {mkdir,readFile,rm,writeFile} from "node:fs/promises";
+import {resolve} from "node:path";
+import {promisify} from "node:util";
+import {execFile} from "node:child_process";
+import {generateTimedEdgeNarration} from "../edge-tts.mjs";
+import {createAmbientMusic,verifyAudioHasSound,verifyRenderedVideoAudio} from "../audio.mjs";
+import {stageApprovedMedia} from "../media.mjs";
+
+const root=resolve(import.meta.dirname,"..");
+const campaign=JSON.parse(await readFile(resolve(root,"campaigns/2026-12-07-nin-conversation.json"),"utf8"));
+const publicDir=resolve(root,"public");
+const output=resolve(root,"liberty-nin-conversation.mp4");
+const run=promisify(execFile);
+const assert=(condition,message)=>{if(!condition)throw new Error(message);};
+assert(Array.isArray(campaign.scenes)&&campaign.scenes.length===6,"Expected six dialogue turns.");
+assert(campaign.scenes.every((scene,index)=>scene.speaker===(index%2===0?"A":"B")),"Dialogue speaker order is invalid.");
+const duration=campaign.scenes.reduce((sum,scene)=>sum+scene.seconds,0);
+assert(duration===campaign.durationSeconds&&duration>=40&&duration<=50,"Campaign duration must be 40–50 seconds.");
+const allDialogue=campaign.scenes.map(scene=>scene.dialogue).join(" ").toLowerCase();
+for(const term of ["nin","liberty digital","passport","bvn","evisa","affidavit","legalisation","document preparation"])assert(allDialogue.includes(term),`Missing required service mention: ${term}`);
+await mkdir(publicDir,{recursive:true});
+await rm(resolve(publicDir,"media"),{recursive:true,force:true});
+await Promise.all(["nin-conversation.mp3","nin-conversation-music.wav"].map(name=>rm(resolve(publicDir,name),{force:true})));
+const staged=await stageApprovedMedia(campaign.scenes,publicDir);
+const speech=await generateTimedEdgeNarration({scenes:campaign.scenes.map(scene=>({
+  seconds:scene.seconds,narration:scene.speechText||scene.dialogue,voice:scene.voice,
+})),outputPath:resolve(publicDir,"nin-conversation.mp3")});
+await verifyAudioHasSound(resolve(publicDir,"nin-conversation.mp3"));
+await createAmbientMusic({durationSeconds:duration,outputPath:resolve(publicDir,"nin-conversation-music.wav")});
+const props={hook:campaign.hook,durationSeconds:duration,scenes:staged,sceneSpeechSeconds:speech.speechSeconds};
+const propsPath=resolve(root,"nin-conversation-props.json");
+await writeFile(propsPath,JSON.stringify(props));
+await run("npx",["remotion","render","src/index.ts","NinConversation",output,"--props",propsPath,"--codec","h264","--crf","19"],{cwd:root,timeout:900000,maxBuffer:1024*1024});
+const info=await run("ffprobe",["-v","error","-show_entries","format=duration:stream=codec_type,width,height","-of","json",output]);
+const metadata=JSON.parse(info.stdout),seconds=Number(metadata.format?.duration);
+assert(Number.isFinite(seconds)&&Math.abs(seconds-duration)<0.5,"Rendered video duration does not match storyboard.");
+assert(metadata.streams?.some(stream=>stream.codec_type==="video"&&stream.width===1080&&stream.height===1920),"Expected 1080x1920 vertical video.");
+assert(metadata.streams?.some(stream=>stream.codec_type==="audio"),"Rendered MP4 is missing its audio stream.");
+await verifyRenderedVideoAudio(output);
+console.log("NIN_CONVERSATION_RENDER_PASS",JSON.stringify({output,duration:seconds,scenes:campaign.scenes.length,voices:[...new Set(campaign.scenes.map(scene=>scene.voice))],speechSeconds:speech.speechSeconds}));
