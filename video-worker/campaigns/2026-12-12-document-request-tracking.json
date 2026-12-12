@@ -1,0 +1,59 @@
+{
+  "title": "Document request and online tracking",
+  "hook": "Request document assistance. Track your request online.",
+  "durationSeconds": 60,
+  "voice": "en-NG-AbeoNeural",
+  "websiteUrl": "https://www.libertydigitalconsulting.com",
+  "whatsappChannelUrl": "https://whatsapp.com/channel/0029Vb8z5273gvWbQFIfCA1E",
+  "scenes": [
+    {
+      "id": "hook",
+      "seconds": 7,
+      "visual": "hook",
+      "narration": "Need help with a document? Request assistance through Liberty Digital Consulting and follow your request online.",
+      "caption": "Need help with a document? Request assistance through Liberty Digital Consulting and follow your request online."
+    },
+    {
+      "id": "request-form",
+      "seconds": 10,
+      "visual": "request-form",
+      "narration": "On the website, open the request form. Add your contact details, choose the service you need, and briefly explain your request.",
+      "caption": "On the website, open the request form. Add your contact details, choose the service you need, and briefly explain your request."
+    },
+    {
+      "id": "reference",
+      "seconds": 8,
+      "visual": "reference",
+      "narration": "After you submit, you receive a unique L D C tracking reference. Keep that reference safe because you will need it again.",
+      "caption": "After you submit, you receive a unique L D C tracking reference. Keep that reference safe because you will need it again."
+    },
+    {
+      "id": "tracking",
+      "seconds": 14,
+      "visual": "tracking",
+      "narration": "To check progress, open Track Request. Enter your tracking reference and the same phone number you used when you first sent the request.",
+      "caption": "To check progress, open Track Request. Enter your tracking reference and the same phone number you used when you first sent the request."
+    },
+    {
+      "id": "status",
+      "seconds": 9,
+      "visual": "status",
+      "narration": "You can then view the latest public update, request status, and estimated timeline. The example on screen is illustrative, not a real customer record.",
+      "caption": "You can then view the latest public update, request status, and estimated timeline. The example on screen is illustrative, not a real customer record."
+    },
+    {
+      "id": "whatsapp",
+      "seconds": 7,
+      "visual": "whatsapp",
+      "narration": "For updates, look at the moving banner at the top of the website and tap Join channel to open our official WhatsApp channel.",
+      "caption": "For updates, look at the moving banner at the top of the website and tap Join channel to open our official WhatsApp channel."
+    },
+    {
+      "id": "end-card",
+      "seconds": 5,
+      "visual": "end-card",
+      "narration": "Visit Liberty Digital Consulting dot com.",
+      "caption": "Visit Liberty Digital Consulting dot com."
+    }
+  ]
+}
