@@ -89,6 +89,8 @@ const SceneVisual:React.FC<{scene:Scene;index:number}> = ({scene,index})=>{
  </AbsoluteFill>;
 };
 export const NewWeekDocuments:React.FC<NewWeekDocumentsProps>=({scenes,speechSeconds,musicVolume=.055})=>{
+ if(scenes.some(scene=>scene.caption!==scene.narration))throw new Error("Caption text must exactly match its spoken narration.");
+ if(scenes.length!==speechSeconds.length||speechSeconds.some(seconds=>!Number.isFinite(seconds)||seconds<=0))throw new Error("Every scene requires a positive measured speech duration.");
  const {fps}=useVideoConfig();
  let start=0;
  const entries=scenes.map((scene,index)=>{
