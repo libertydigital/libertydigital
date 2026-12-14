@@ -3,6 +3,8 @@ import {Composition} from "remotion";
 import {LibertyShort, type VideoProps} from "./short";
 import {NinConversation, type ConversationProps} from "./NinConversation";
 import {DocumentRequestTracking, type DocumentRequestProps} from "./DocumentRequestTracking";
+import {NewWeekDocuments, type NewWeekDocumentsProps} from "./NewWeekDocuments";
+import newWeekCampaign from "../campaigns/2026-12-14-new-week-documents.json" with {type:"json"};
 import conversation from "../campaigns/2026-12-07-nin-conversation.json" with {type:"json"};
 import documentCampaign from "../campaigns/2026-12-12-document-request-tracking.json" with {type:"json"};
 
@@ -23,9 +25,17 @@ const documentDefaults:DocumentRequestProps={
   speechSeconds:[5.5,8,6.5,11.5,7.5,5.5,3.5],
   musicVolume:.075,
 };
+const newWeekDefaults:NewWeekDocumentsProps={
+  scenes:newWeekCampaign.scenes as NewWeekDocumentsProps["scenes"],
+  speechSeconds:[4.2,7.1,8.2,7.4,8.7,7.5],
+  musicVolume:.055,
+};
 export const VideoRoot=()=> <>
   <Composition id="DocumentRequestTracking" component={DocumentRequestTracking} width={1080} height={1920} fps={30}
     durationInFrames={documentCampaign.durationSeconds*30} defaultProps={documentDefaults}/>
+  <Composition id="NewWeekDocuments" component={NewWeekDocuments} width={1080} height={1920} fps={30}
+    durationInFrames={43*30} defaultProps={newWeekDefaults}
+    calculateMetadata={({props})=>({durationInFrames:Math.round(props.speechSeconds.reduce((sum,seconds)=>sum+seconds,0)*30)})}/>
   <Composition id="NinConversation" component={NinConversation} width={1080} height={1920} fps={30}
     durationInFrames={conversation.durationSeconds*30}
     defaultProps={{hook:conversation.hook,durationSeconds:conversation.durationSeconds,scenes:conversation.scenes as ConversationProps["scenes"]}} />
