@@ -8,7 +8,7 @@ const font="Arial, Helvetica, sans-serif";
 
 const CaptionBar:React.FC<{text:string}> = ({text})=>{
  const frame=useCurrentFrame();
- const opacity=interpolate(frame,[0,5],[0,1],{extrapolateRight:"clamp"});
+ const opacity=1;
  const rise=interpolate(frame,[0,8],[22,0],{extrapolateRight:"clamp"});
  return <div style={{position:"absolute",left:56,right:56,bottom:120,display:"flex",justifyContent:"center",opacity,transform:"translateY("+rise+"px)"}}>
   <div style={{maxWidth:960,padding:"20px 26px",borderRadius:18,background:"rgba(3,12,22,.94)",border:"1px solid rgba(229,169,35,.75)",boxShadow:"0 16px 45px rgba(0,0,0,.28)",fontSize:text.length>105?29:text.length>78?33:37,lineHeight:1.25,fontWeight:800,textAlign:"center",color:cream}}>{text}</div>
@@ -56,7 +56,7 @@ const SceneVisual:React.FC<{scene:Scene;index:number}> = ({scene,index})=>{
      {["IDENTITY RECORD","APPLICATION FORM"].map((label,i)=><div key={label} style={{flex:1,background:"#F8FAFC",color:"#17283B",padding:22,borderRadius:18,minHeight:330,transform:"translateY("+((1-progress)*(i?34:0))+"px)"}}>
       <div style={{fontSize:15,fontWeight:900,color:"#66788D",letterSpacing:1.2,marginBottom:24}}>{label}</div>
       {["Full name","Date of birth","Document number"].map((field,j)=><div key={field} style={{padding:"15px 12px",marginBottom:13,borderRadius:9,background:j===0?"#FFF2D6":"#EDF2F7",border:j===0?"1px solid #E5A923":"1px solid transparent"}}>
-       <div style={{fontSize:13,color:"#738195",fontWeight:700}}>{field}</div><div style={{fontSize:17,fontWeight:900,marginTop:5}}>{["VICTOR CHINUKWUE","12 AUG 1999","•••• 4821"][j]}</div>
+       <div style={{fontSize:13,color:"#738195",fontWeight:700}}>{field}</div><div style={{fontSize:17,fontWeight:900,marginTop:5}}>{["SAMPLE PERSON","12 AUG 1999","•••• 4821"][j]}</div>
       </div>)}
       <div style={{fontSize:14,color:green,fontWeight:900}}>✓ DETAILS CHECKED</div>
      </div>)}
