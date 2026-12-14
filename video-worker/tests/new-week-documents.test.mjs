@@ -37,6 +37,8 @@ test("continuous voice renderer trims only clip boundaries and does not pad scen
   assert.match(renderer,/generateContinuousEdgeNarration/);
   assert.match(renderer,/speechSeconds/);
   assert.match(audio,/silenceremove/);
+  assert.match(audio,/areverse/);
+  assert.doesNotMatch(audio,/stop_periods=1/);
   assert.doesNotMatch(audio,/apad/);
   assert.match(audio,/gapless/i);
 });
