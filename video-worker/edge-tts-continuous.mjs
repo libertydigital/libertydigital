@@ -31,7 +31,7 @@ export async function generateContinuousEdgeNarration({scenes,outputPath,python=
       await run(python,["-m","edge_tts","--voice",voice,"--text",scenes[index].narration,"--write-media",source],{timeout:120000});
       await verifyAudioHasSound(source);
       await run("ffmpeg",["-hide_banner","-loglevel","error","-y","-i",source,
-        "-af","silenceremove=start_periods=1:start_duration=0.04:start_threshold=-48dB:stop_periods=1:stop_duration=0.08:stop_threshold=-48dB",
+        "-af","silenceremove=start_periods=1:start_duration=0.04:start_threshold=-48dB,areverse,silenceremove=start_periods=1:start_duration=0.08:start_threshold=-48dB,areverse",
         "-ar","24000","-ac","1","-c:a","pcm_s16le",trimmed],{timeout:60000});
       await verifyAudioHasSound(trimmed);
       const seconds=Number((await probeDurationSeconds(trimmed)).toFixed(3));
