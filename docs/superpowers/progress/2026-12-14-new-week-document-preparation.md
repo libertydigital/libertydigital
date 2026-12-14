@@ -11,4 +11,14 @@
 - Renderer: `video-worker/scripts/render-new-week-documents.mjs`; checks campaign consistency, audio, measured duration, vertical 1080×1920 dimensions and final MP4 audio.
 - CI: `.github/workflows/liberty-new-week-documents.yml`; runs tests, TypeScript, Remotion render and uploads the MP4 artifact.
 - Scope controls: no website edits, preview/production deployments, merge or social publishing.
-- Verification status: awaiting GitHub Actions result. Do not claim the MP4 is ready until CI render and artifact checks pass.
+- Final verification on commit `04209e964f838451815d565764922c7ce8498de6`:
+  - GitHub Actions run `49238043101`: success.
+  - Node test suite: 43 passed, 0 failed.
+  - TypeScript check: success.
+  - Remotion render: success.
+  - Measured scene speech durations: 4.357 / 4.415 / 6.770 / 5.214 / 6.606 / 7.612 seconds; total 34.974 seconds. Voice clips are concatenated without inserted padding.
+  - Final MP4: 34.987 seconds, 1080×1920, H.264 video, AAC audio, 2,968,483 bytes.
+  - Artifact: `liberty-new-week-documents-2026-12-14`, ID `16726879205`, 2,224,614 bytes, retained until 2027-01-13.
+  - Artifact downloaded and independently checked with ffprobe; six-scene contact sheet inspected.
+- The first render attempt exposed a silence-removal filter that truncated sentences at internal pauses. It was corrected to reverse-trim leading/trailing silence only; regression tests now ensure internal pauses are preserved and no scene padding is added.
+- PR #10 remains open and unmerged. No production or preview deployment, website change or social publishing occurred.
