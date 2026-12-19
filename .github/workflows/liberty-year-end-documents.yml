@@ -1,0 +1,41 @@
+name: Render Liberty year-end document animation
+on:
+  push:
+    branches: ["video/nin-two-person-conversation"]
+    paths:
+      - "video-worker/campaigns/2026-12-19-year-end-documents.json"
+      - "video-worker/src/YearEndDocuments.tsx"
+      - "video-worker/src/root.tsx"
+      - "video-worker/scripts/render-year-end-documents.mjs"
+      - "video-worker/tests/year-end-documents.test.mjs"
+      - ".github/workflows/liberty-year-end-documents.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: video-worker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --upgrade pip edge-tts
+      - run: npm install --no-audit --no-fund --onnxruntime-node-install-cuda=skip --onnxruntime-node-install=skip
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - run: npm test
+      - run: npx tsc --noEmit
+      - run: node scripts/render-year-end-documents.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: liberty-year-end-documents-2026-12-19
+          path: video-worker/liberty-year-end-documents.mp4
+          if-no-files-found: error
+          retention-days: 30

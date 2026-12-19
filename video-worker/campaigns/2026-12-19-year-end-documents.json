@@ -1,0 +1,49 @@
+{
+  "title": "Don't Wait Until January",
+  "voice": "en-NG-AbeoNeural",
+  "websiteUrl": "https://www.libertydigitalconsulting.com",
+  "scenes": [
+    {
+      "id": "year-end",
+      "visual": "calendar",
+      "narration": "Can you believe the year is almost over? Before you know it, January will be here, bringing new plans, new opportunities and important things to take care of. So here is a question: are your documents ready?",
+      "caption": "Can you believe the year is almost over? Before you know it, January will be here, bringing new plans, new opportunities and important things to take care of. So here is a question: are your documents ready?"
+    },
+    {
+      "id": "problem",
+      "visual": "conversation",
+      "narration": "I have been meaning to sort out my Nigerian passport, my NIN, some certificates and a few other documents. I thought I would just wait until January. Wait until January? That is when everyone remembers they have something to process. Why not start making enquiries now?",
+      "caption": "I have been meaning to sort out my Nigerian passport, my NIN, some certificates and a few other documents. I thought I would just wait until January. Wait until January? That is when everyone remembers they have something to process. Why not start making enquiries now?"
+    },
+    {
+      "id": "identity-passport",
+      "visual": "passport",
+      "narration": "If a Nigerian passport is on your list, ask about fresh applications, renewals, replacements, reissues or changes to your passport details. You can also enquire about NIN and BVN support, NPC birth attestation, child birth registration and digital certificate reissuance. Confirm which service applies to your situation and what the current requirements are.",
+      "caption": "If a Nigerian passport is on your list, ask about fresh applications, renewals, replacements, reissues or changes to your passport details. You can also enquire about NIN and BVN support, NPC birth attestation, child birth registration and digital certificate reissuance. Confirm which service applies to your situation and what the current requirements are."
+    },
+    {
+      "id": "travel-legal",
+      "visual": "travel",
+      "narration": "Planning to travel or handle official paperwork? Liberty Digital Consulting also offers support enquiries for Nigeria eVisa applications, Emergency Travel Certificates, document legalisation at the Nigerian Embassy, court e-affidavits and Nulla Osta documentation for marriage in Italy. Every process has its own requirements, so get the right guidance before you begin.",
+      "caption": "Planning to travel or handle official paperwork? Liberty Digital Consulting also offers support enquiries for Nigeria eVisa applications, Emergency Travel Certificates, document legalisation at the Nigerian Embassy, court e-affidavits and Nulla Osta documentation for marriage in Italy. Every process has its own requirements, so get the right guidance before you begin."
+    },
+    {
+      "id": "other-documents",
+      "visual": "folders",
+      "narration": "There are other important documents you may need too: Certificate of Nationality, Citizenship Letter for Questura, Same Person Letter, Family Income Document, Letter of Single, Newspaper Publication, Letter to Prison and Child Recognition documentation. If any of these are on your to-do list for next year, do not leave the preparation until the last minute.",
+      "caption": "There are other important documents you may need too: Certificate of Nationality, Citizenship Letter for Questura, Same Person Letter, Family Income Document, Letter of Single, Newspaper Publication, Letter to Prison and Child Recognition documentation. If any of these are on your to-do list for next year, do not leave the preparation until the last minute."
+    },
+    {
+      "id": "prepare",
+      "visual": "checklist",
+      "narration": "Use the remaining days of this year wisely. Find out exactly what you need. Check that names, dates and details are consistent. Look at expiry dates, prepare clear copies and keep your supporting records together. Most importantly, confirm the current official requirements for your particular case. Early preparation does not guarantee priority or approval, but it can help you avoid a last-minute scramble.",
+      "caption": "Use the remaining days of this year wisely. Find out exactly what you need. Check that names, dates and details are consistent. Look at expiry dates, prepare clear copies and keep your supporting records together. Most importantly, confirm the current official requirements for your particular case. Early preparation does not guarantee priority or approval, but it can help you avoid a last-minute scramble."
+    },
+    {
+      "id": "cta",
+      "visual": "cta",
+      "narration": "Not sure where to begin? Liberty Digital Consulting can help you understand the documentation process and prepare for the next step. Make your enquiries before the new year rush. Visit libertydigitalconsulting.com or contact Liberty Digital Consulting today. Do not wait until January. Get prepared now.",
+      "caption": "Not sure where to begin? Liberty Digital Consulting can help you understand the documentation process and prepare for the next step. Make your enquiries before the new year rush. Visit libertydigitalconsulting.com or contact Liberty Digital Consulting today. Do not wait until January. Get prepared now."
+    }
+  ]
+}

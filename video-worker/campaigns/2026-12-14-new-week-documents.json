@@ -1,0 +1,45 @@
+{
+  "title": "New week. Get your documents ready.",
+  "hook": "New week. New plans. Are your documents ready?",
+  "durationSeconds": null,
+  "voice": "en-NG-AbeoNeural",
+  "websiteUrl": "https://www.libertydigitalconsulting.com",
+  "scenes": [
+    {
+      "id": "hook",
+      "visual": "hook",
+      "narration": "New week. New plans. Are your documents ready?",
+      "caption": "New week. New plans. Are your documents ready?"
+    },
+    {
+      "id": "requirements",
+      "visual": "requirements",
+      "narration": "Before you start an application, confirm the exact documents required for your situation.",
+      "caption": "Before you start an application, confirm the exact documents required for your situation."
+    },
+    {
+      "id": "verify-details",
+      "visual": "verify-details",
+      "narration": "Check that names, dates, and details match across your records. Small errors can cause avoidable delays.",
+      "caption": "Check that names, dates, and details match across your records. Small errors can cause avoidable delays."
+    },
+    {
+      "id": "organize",
+      "visual": "organize",
+      "narration": "Prepare clear copies, check expiry dates, and keep your appointment or submission details together.",
+      "caption": "Prepare clear copies, check expiry dates, and keep your appointment or submission details together."
+    },
+    {
+      "id": "support",
+      "visual": "support",
+      "narration": "Not sure where to begin? Liberty Digital Consulting can help you understand the requirements and prepare your documents.",
+      "caption": "Not sure where to begin? Liberty Digital Consulting can help you understand the requirements and prepare your documents."
+    },
+    {
+      "id": "cta",
+      "visual": "cta",
+      "narration": "Do not guess. Contact Liberty Digital Consulting before you submit. Visit libertydigitalconsulting dot com.",
+      "caption": "Do not guess. Contact Liberty Digital Consulting before you submit. Visit libertydigitalconsulting dot com."
+    }
+  ]
+}

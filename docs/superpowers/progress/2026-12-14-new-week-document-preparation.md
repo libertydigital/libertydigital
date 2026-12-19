@@ -1,0 +1,24 @@
+# Progress — New Week Document Preparation Advert
+
+- 2026-12-14: Implementation started from the user's approved Monday campaign direction.
+- Existing branch reused: `video/nin-two-person-conversation`; existing PR #10 remains the integration vehicle. No additional branch created.
+- Design: `docs/superpowers/specs/2026-12-14-new-week-document-preparation-design.md`.
+- Plan: `docs/superpowers/plans/2026-12-14-new-week-document-preparation.md`.
+- Campaign: `video-worker/campaigns/2026-12-14-new-week-documents.json`.
+- New composition: `video-worker/src/NewWeekDocuments.tsx`; registered as `NewWeekDocuments` in `video-worker/src/root.tsx`.
+- Narration: one `en-NG-AbeoNeural` clip per scene. The dedicated helper trims only leading/trailing clip silence and concatenates clips directly, without padding between scenes. It returns measured durations used for the scene sequences and caption lifetimes.
+- Captions: exact copies of the narration; each appears at the same sequence frame as its corresponding voice clip.
+- Renderer: `video-worker/scripts/render-new-week-documents.mjs`; checks campaign consistency, audio, measured duration, vertical 1080×1920 dimensions and final MP4 audio.
+- CI: `.github/workflows/liberty-new-week-documents.yml`; runs tests, TypeScript, Remotion render and uploads the MP4 artifact.
+- Scope controls: no website edits, preview/production deployments, merge or social publishing.
+- Final verification on commit `04209e964f838451815d565764922c7ce8498de6`:
+  - GitHub Actions run `49238043101`: success.
+  - Node test suite: 43 passed, 0 failed.
+  - TypeScript check: success.
+  - Remotion render: success.
+  - Measured scene speech durations: 4.357 / 4.415 / 6.770 / 5.214 / 6.606 / 7.612 seconds; total 34.974 seconds. Voice clips are concatenated without inserted padding.
+  - Final MP4: 34.987 seconds, 1080×1920, H.264 video, AAC audio, 2,968,483 bytes.
+  - Artifact: `liberty-new-week-documents-2026-12-14`, ID `16726879205`, 2,224,614 bytes, retained until 2027-01-13.
+  - Artifact downloaded and independently checked with ffprobe; six-scene contact sheet inspected.
+- The first render attempt exposed a silence-removal filter that truncated sentences at internal pauses. It was corrected to reverse-trim leading/trailing silence only; regression tests now ensure internal pauses are preserved and no scene padding is added.
+- PR #10 remains open and unmerged. No production or preview deployment, website change or social publishing occurred.

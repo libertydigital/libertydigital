@@ -105,15 +105,17 @@ export async function generateTimedSceneNarration({scenes,outputPath,env=process
       typeof (s.narration||s.caption)!=="string"||!(s.narration||s.caption).trim()))
     throw new Error("Timed narration needs valid scene speech and durations.");
   const voice=selectVoice(env),speed=selectSpeed(env);
+  // Validate every requested speaker voice before loading the model or creating files.
+  const sceneVoices=scenes.map(scene=>scene.voice===undefined?voice:selectVoice({...env,KOKORO_VOICE:scene.voice}));
   const directory=await mkdtemp(join(tmpdir(),"liberty-scene-tts-"));
   try {
     const model=await loadModel(KOKORO_MODEL,{dtype:"q8",device:"cpu"});
     const padded=[],timings=[];
     for(let i=0;i<scenes.length;i++){
-      const part=scenes[i],segments=splitSpeechText(part.narration||part.caption),wavs=[];
+      const part=scenes[i],segments=splitSpeechText(part.narration||part.caption),wavs=[],sceneVoice=sceneVoices[i];
       for(let j=0;j<segments.length;j++){
         const path=join(directory,"chunk-"+i+"-"+j+".wav");
-        const audio=await model.generate(segments[j],{voice,speed});
+        const audio=await model.generate(segments[j],{voice:sceneVoice,speed});
         if(!audio||typeof audio.save!=="function")throw new Error("Scene audio missing.");
         await audio.save(path);
         const bytes=await readFile(path);
