@@ -5,6 +5,8 @@ import {NinConversation, type ConversationProps} from "./NinConversation";
 import {DocumentRequestTracking, type DocumentRequestProps} from "./DocumentRequestTracking";
 import {NewWeekDocuments, type NewWeekDocumentsProps} from "./NewWeekDocuments";
 import newWeekCampaign from "../campaigns/2026-12-14-new-week-documents.json" with {type:"json"};
+import {YearEndDocuments,type YearEndDocsProps} from "./YearEndDocuments";
+import yearEndCampaign from "../campaigns/2026-12-19-year-end-documents.json" with {type:"json"};
 import conversation from "../campaigns/2026-12-07-nin-conversation.json" with {type:"json"};
 import documentCampaign from "../campaigns/2026-12-12-document-request-tracking.json" with {type:"json"};
 
@@ -30,7 +32,9 @@ const newWeekDefaults:NewWeekDocumentsProps={
   speechSeconds:[4.2,7.1,8.2,7.4,8.7,7.5],
   musicVolume:.055,
 };
+const yearEndDefaults:YearEndDocsProps={scenes:yearEndCampaign.scenes as YearEndDocsProps["scenes"],speechSeconds:[8,12,17,15,16,17,12],musicVolume:.05};
 export const VideoRoot=()=> <>
+  <Composition id="YearEndDocuments" component={YearEndDocuments} width={1080} height={1920} fps={30} durationInFrames={3000} defaultProps={yearEndDefaults} calculateMetadata={({props})=>({durationInFrames:Math.round(props.speechSeconds.reduce((sum,seconds)=>sum+seconds,0)*30)})}/>
   <Composition id="DocumentRequestTracking" component={DocumentRequestTracking} width={1080} height={1920} fps={30}
     durationInFrames={documentCampaign.durationSeconds*30} defaultProps={documentDefaults}/>
   <Composition id="NewWeekDocuments" component={NewWeekDocuments} width={1080} height={1920} fps={30}
