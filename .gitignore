@@ -59,6 +59,7 @@ premium-site/
 .claude/
 .codex/
 .codex-temp/
+.superpowers/
 .vscode/
 
 # design prototypes / source experiments
