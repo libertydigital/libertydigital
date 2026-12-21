@@ -1,10 +1,28 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getHolidaySeason } from "../src/lib/holiday.ts";
+import { getHolidaySeason, getNextHolidayBoundary } from "../src/lib/holiday.ts";
 
 test("null before the season", () => {
   assert.equal(getHolidaySeason(new Date("2026-12-19T23:59:59+01:00")), null);
   assert.equal(getHolidaySeason(new Date("2026-06-15T12:00:00Z")), null);
+  assert.equal(getHolidaySeason(new Date("invalid")), null);
+});
+
+test("next boundary points at the upcoming season instant", () => {
+  assert.equal(
+    getNextHolidayBoundary(new Date("2026-06-15T12:00:00Z")),
+    Date.parse("2026-12-20T00:00:00+01:00"),
+  );
+  assert.equal(
+    getNextHolidayBoundary(new Date("2026-12-25T11:00:00Z")),
+    Date.parse("2027-01-01T00:00:00+01:00"),
+  );
+  assert.equal(
+    getNextHolidayBoundary(new Date("2027-01-03T12:00:00Z")),
+    Date.parse("2027-01-07T00:00:00+01:00"),
+  );
+  assert.equal(getNextHolidayBoundary(new Date("2027-02-01T00:00:00Z")), null);
+  assert.equal(getNextHolidayBoundary(new Date("invalid")), null);
 });
 
 test("christmas from Dec 20 00:00 Rome/Lagos", () => {
@@ -55,4 +73,21 @@ test("pop-ups respect reduced motion and pause when the tab is hidden", () => {
   assert.match(styles, /@keyframes holiday-festive-in/);
   assert.match(styles, /@keyframes holiday-festive-out/);
   assert.match(styles, /@keyframes holiday-firework-dot/);
+});
+
+test("resume clears timers before restarting and the chain only mounts when visible", () => {
+  assert.match(popups, /clearTimers\(\);\s*\n\s*runCycle\(\);/);
+  assert.match(popups, /visibilityState === "visible"\) runCycle\(\);/);
+  assert.ok(popups.indexOf("prefers-reduced-motion") < popups.indexOf("runCycle()"));
+});
+
+test("pop-up art stays inside the gold palette", () => {
+  const palette = new Set(["#d9bd7c", "#ead7a4", "#fff9ed", "#b18a51"]);
+  const colors = [...popups.matchAll(/#[0-9a-f]{6}/gi)].map((match) =>
+    match[0].toLowerCase(),
+  );
+  assert.ok(colors.length > 0);
+  for (const color of colors) {
+    assert.ok(palette.has(color), `off-palette color ${color}`);
+  }
 });

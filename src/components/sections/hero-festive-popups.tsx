@@ -93,15 +93,14 @@ export function HeroFestivePopups() {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const season = getHolidaySeason(new Date());
-    if (season === null) return;
+    if (getHolidaySeason(new Date()) === null) return;
 
     let timers: number[] = [];
     let cancelled = false;
 
     const later = (callback: () => void, delayMs: number) => {
       const id = window.setTimeout(() => {
+        timers = timers.filter((timerId) => timerId !== id);
         if (!cancelled) callback();
       }, delayMs);
       timers.push(id);
@@ -113,6 +112,14 @@ export function HeroFestivePopups() {
     };
 
     const runCycle = () => {
+      // Re-evaluated per cycle: a tab left open across midnight switches to
+      // fireworks live, and the chain stops cleanly when the season ends.
+      const season = getHolidaySeason(new Date());
+      if (season === null) {
+        setParticle(null);
+        return;
+      }
+
       setParticle(spawnParticle(season));
 
       const holdMs = season === "christmas" ? randomBetween(1200, 2200) : 350;
@@ -137,11 +144,12 @@ export function HeroFestivePopups() {
         return;
       }
 
+      clearTimers();
       runCycle();
     };
 
     document.addEventListener("visibilitychange", handleVisibilityChange);
-    runCycle();
+    if (document.visibilityState === "visible") runCycle();
 
     return () => {
       cancelled = true;

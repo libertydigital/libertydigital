@@ -2,7 +2,11 @@
 
 import { useSyncExternalStore } from "react";
 
-import { getHolidaySeason, type HolidaySeason } from "@/lib/holiday";
+import {
+  getHolidaySeason,
+  getNextHolidayBoundary,
+  type HolidaySeason,
+} from "@/lib/holiday";
 
 const SEASON_COPY: Record<HolidaySeason, string> = {
   christmas:
@@ -11,10 +15,33 @@ const SEASON_COPY: Record<HolidaySeason, string> = {
 };
 
 // Module-level so React subscribes once; re-checks whenever the tab becomes
-// visible (covers devices that slept past a season boundary).
+// visible and schedules a one-shot re-read at each season boundary, so a tab
+// left open across midnight switches live and the bar retires on Jan 7.
+const MAX_SAFE_TIMEOUT_MS = 2 ** 31 - 1 - 60_000;
+
 function subscribeToSeasonChanges(onStoreChange: () => void) {
   document.addEventListener("visibilitychange", onStoreChange);
-  return () => document.removeEventListener("visibilitychange", onStoreChange);
+
+  let boundaryTimer: number | undefined;
+  const scheduleNextBoundary = () => {
+    window.clearTimeout(boundaryTimer);
+    const nextBoundary = getNextHolidayBoundary(new Date());
+    if (nextBoundary === null) return;
+    const delay = nextBoundary - Date.now();
+    // Far-future boundaries (e.g. built months ahead of the season) are not
+    // safe for setTimeout; those cases fall back to the visibility re-read.
+    if (delay > MAX_SAFE_TIMEOUT_MS) return;
+    boundaryTimer = window.setTimeout(() => {
+      onStoreChange();
+      scheduleNextBoundary();
+    }, Math.max(0, delay) + 50);
+  };
+  scheduleNextBoundary();
+
+  return () => {
+    document.removeEventListener("visibilitychange", onStoreChange);
+    window.clearTimeout(boundaryTimer);
+  };
 }
 
 function getCurrentSeason(): HolidaySeason | null {
