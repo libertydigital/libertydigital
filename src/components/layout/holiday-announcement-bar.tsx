@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 import { getHolidaySeason, type HolidaySeason } from "@/lib/holiday";
 
@@ -10,19 +10,31 @@ const SEASON_COPY: Record<HolidaySeason, string> = {
   "new-year": "Happy New Year from all of us at Liberty Digital, Rome.",
 };
 
+// Module-level so React subscribes once; re-checks whenever the tab becomes
+// visible (covers devices that slept past a season boundary).
+function subscribeToSeasonChanges(onStoreChange: () => void) {
+  document.addEventListener("visibilitychange", onStoreChange);
+  return () => document.removeEventListener("visibilitychange", onStoreChange);
+}
+
+function getCurrentSeason(): HolidaySeason | null {
+  return getHolidaySeason(new Date());
+}
+
 export function HolidayAnnouncementBar({
   initialSeason,
 }: {
   initialSeason: HolidaySeason | null;
 }) {
-  const [season, setSeason] = useState<HolidaySeason | null>(initialSeason);
-
-  // Marketing pages can be prerendered at build time, so the season is
-  // re-evaluated after mount: the greeting switches at midnight on Jan 1
-  // without a redeploy and disappears once the season is over.
-  useEffect(() => {
-    setSeason(getHolidaySeason(new Date()));
-  }, []);
+  // Marketing pages are prerendered at build time, so the server snapshot can
+  // go stale; useSyncExternalStore re-reads the live season after hydration —
+  // the greeting switches at midnight on Jan 1 and disappears once the season
+  // is over, without a redeploy.
+  const season = useSyncExternalStore(
+    subscribeToSeasonChanges,
+    getCurrentSeason,
+    () => initialSeason,
+  );
 
   if (season === null) return null;
 
