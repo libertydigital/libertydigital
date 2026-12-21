@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, MapPin, MessageCircle, ShieldCheck } from "lucide-react";
 
 import { ButtonLink } from "@/components/ui/button";
+import { HeroFestivePopups } from "@/components/sections/hero-festive-popups";
 import { BUSINESS_DETAILS } from "@/lib/services";
 import { buildWhatsAppLink } from "@/lib/utils";
 
@@ -238,6 +239,8 @@ export function PremiumHero() {
         <div className="passport-security-pattern absolute inset-0 opacity-24" />
         <div className="absolute inset-x-0 bottom-0 h-52 bg-[linear-gradient(180deg,rgba(16,33,28,0),#10211c)]" />
       </div>
+
+      <HeroFestivePopups />
 
       <div className="container-premium relative grid min-h-[100svh] items-start gap-8 py-18 sm:py-20 lg:grid-cols-[0.92fr_1.08fr] lg:items-center lg:gap-16 lg:py-20">
         <div className="relative z-20 max-w-3xl">

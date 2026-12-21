@@ -37,3 +37,22 @@ test("bar uses palette colors and no animation", () => {
   assert.match(bar, /text-\[#ead7a4\]/);
   assert.doesNotMatch(bar, /animate-|@keyframes|transition/);
 });
+
+const popups = readFileSync("src/components/sections/hero-festive-popups.tsx", "utf8");
+const hero = readFileSync("src/components/sections/premium-hero.tsx", "utf8");
+const styles = readFileSync("src/app/globals.css", "utf8");
+
+test("hero mounts the popups overlay behind content, click-through and a11y-safe", () => {
+  assert.match(hero, /<HeroFestivePopups/);
+  assert.match(popups, /pointer-events-none/);
+  assert.match(popups, /aria-hidden="true"/);
+  assert.match(popups, /z-10/);
+});
+
+test("pop-ups respect reduced motion and pause when the tab is hidden", () => {
+  assert.match(popups, /prefers-reduced-motion/);
+  assert.match(popups, /visibilitychange/);
+  assert.match(styles, /@keyframes holiday-festive-in/);
+  assert.match(styles, /@keyframes holiday-festive-out/);
+  assert.match(styles, /@keyframes holiday-firework-dot/);
+});

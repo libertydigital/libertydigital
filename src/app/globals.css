@@ -352,3 +352,45 @@ select {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Holiday hero pop-ups (Dec 2026 season): transform/opacity only, gold palette. */
+.holiday-festive-in {
+  animation: holiday-festive-in 450ms ease-out both;
+}
+
+.holiday-festive-out {
+  animation: holiday-festive-out 450ms ease-in both;
+}
+
+.holiday-firework-dot {
+  animation: holiday-firework-dot 700ms ease-out both;
+}
+
+@keyframes holiday-festive-in {
+  from {
+    opacity: 0;
+    transform: scale(0.55) rotate(var(--holiday-rot, 0deg));
+  }
+  to {
+    opacity: 0.7;
+    transform: scale(1) rotate(var(--holiday-rot, 0deg));
+  }
+}
+
+@keyframes holiday-festive-out {
+  to {
+    opacity: 0;
+    transform: scale(0.8) rotate(var(--holiday-rot, 0deg));
+  }
+}
+
+@keyframes holiday-firework-dot {
+  from {
+    opacity: 0.9;
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(0.35);
+  }
+}
