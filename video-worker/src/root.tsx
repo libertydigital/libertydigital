@@ -13,5 +13,5 @@ export const VideoRoot=()=> <>
  <Composition id="LibertyShort" component={LibertyShort} width={1080} height={1920} fps={30} durationInFrames={960}
  defaultProps={initial} calculateMetadata={({props})=>({durationInFrames:Math.round(props.durationSeconds*30),props})}/>
  <Composition id="LibertyChristmas" component={LibertyChristmas} width={1080} height={1920} fps={30} durationInFrames={240}
- defaultProps={{backgroundFile:"liberty-office-hero.jpeg",logoFile:"liberty-logo-light.png"}}/>
+ defaultProps={{backgroundFile:"liberty-christmas-team.jpg",logoFile:"liberty-logo-light.png"}}/>
 </>;
