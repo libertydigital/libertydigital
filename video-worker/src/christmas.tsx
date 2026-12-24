@@ -67,7 +67,7 @@ const Fireworks: React.FC = () => {
 };
 
 export const LibertyChristmas: React.FC<Props> = ({
-  backgroundFile = "liberty-office-hero.jpeg",
+  backgroundFile = "liberty-christmas-team.jpg",
   logoFile = "liberty-logo-light.png",
 }) => {
   const frame = useCurrentFrame();
@@ -110,9 +110,29 @@ export const LibertyChristmas: React.FC<Props> = ({
             width: "100%",
             height: "100%",
             objectFit: "cover",
-            scale: imageScale,
+            filter: "blur(34px) brightness(0.28)",
+            scale: 1.12,
           }}
         />
+        <AbsoluteFill
+          style={{
+            justifyContent: "center",
+            alignItems: "center",
+            padding: 34,
+          }}
+        >
+          <Img
+            src={staticFile(backgroundFile)}
+            style={{
+              width: "100%",
+              height: "auto",
+              maxHeight: "72%",
+              objectFit: "contain",
+              scale: imageScale,
+              boxShadow: "0 22px 80px rgba(0,0,0,0.42)",
+            }}
+          />
+        </AbsoluteFill>
       </AbsoluteFill>
 
       <AbsoluteFill style={{ opacity: fireworksOpacity }}>
