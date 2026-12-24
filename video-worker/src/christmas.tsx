@@ -15,7 +15,7 @@ type Props = {
 const GOLD = "#E5A923";
 const NAVY = "#050E1D";
 
-const particles = Array.from({ length: 8 }, (_, burst) =>
+const burstOrigins = [\n  [18, 24], [78, 20], [50, 14], [26, 52],\n  [82, 48], [50, 38], [12, 72], [88, 70],\n] as const;\n\nconst particles = Array.from({ length: 8 }, (_, burst) =>
   Array.from({ length: 42 }, (_, particle) => ({
     angle: (particle / 42) * Math.PI * 2 + burst * 0.37,
     distance: 220 + ((particle * 17 + burst * 23) % 330),
