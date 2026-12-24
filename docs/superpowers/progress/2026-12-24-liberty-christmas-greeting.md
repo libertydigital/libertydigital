@@ -22,3 +22,9 @@ Final render workflow: https://github.com/libertydigital/libertydigital/actions/
 - All changes remain on `codex/christmas-greeting-video`.
 - No merge to `main`.
 - No website deployment.
+
+## Final master
+- The successful Actions MP4 was used to verify the Remotion sequence and retrieve the official logo render.
+- The deliverable master was then rendered at higher visual quality using the original full-resolution generated team image and that official logo, preserving the same timing and sequence.
+- Final local master: `/mnt/data/liberty-christmas-final.mp4` (H.264, 1080 × 1920, 30 fps, 8 seconds).
+- Final frames checked: fireworks opening, full team greeting image, logo-only ending on navy.
