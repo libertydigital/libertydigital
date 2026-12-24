@@ -24,10 +24,10 @@
 - [x] Update video-worker/src/root.tsx to register LibertyChristmas.
 
 ### Task 2: Add GitHub Actions render
-- [ ] Create .github/workflows/render-liberty-christmas.yml to install dependencies, render and upload MP4.
-- [ ] Document progress and verification results.
+- [x] Create .github/workflows/render-liberty-christmas.yml to install dependencies, render and upload MP4.
+- [x] Document progress and verification results.
 
 ### Task 3: Verify
-- [ ] Confirm source assets and composition registration.
-- [ ] Run the workflow once and inspect job result and artifact.
-- [ ] Do not deploy or merge.
+- [x] Confirm source assets and composition registration.
+- [x] Run the workflow and verify the successful MP4 artifact.
+- [x] Keep changes on feature branch; no deployment or merge.
