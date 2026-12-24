@@ -18,15 +18,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: video-worker/package-lock.json
       - name: Install Remotion worker dependencies
         working-directory: video-worker
-        run: npm ci
-      - name: Verify source assets
+        run: npm install
+      - name: Stage approved brand assets for Remotion
         run: |
           test -s public/liberty-office-hero.jpeg
           test -s public/liberty-logo-light.png
+          mkdir -p video-worker/public
+          cp public/liberty-office-hero.jpeg public/liberty-logo-light.png video-worker/public/
       - name: Render Christmas greeting
         working-directory: video-worker
         run: npx remotion render src/index.ts LibertyChristmas out/liberty-christmas.mp4 --codec h264 --crf 18
