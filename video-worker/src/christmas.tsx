@@ -1,5 +1,5 @@
 import React from "react";
-import {AbsoluteFill,Img,interpolate,staticFile,useCurrentFrame,useVideoConfig} from "remotion";
+import {AbsoluteFill,Img,interpolate,staticFile,useCurrentFrame} from "remotion";
 
 type Props={backgroundFile?:string;logoFile?:string};
 const gold="#E5A923";
@@ -21,7 +21,7 @@ const Fireworks:React.FC=()=>{
 };
 
 export const LibertyChristmas:React.FC<Props>=({backgroundFile="liberty-office-hero.jpeg",logoFile="liberty-logo-light.png"})=>{
- const frame=useCurrentFrame(),{fps}=useVideoConfig();
+ const frame=useCurrentFrame();
  const reveal=interpolate(frame,[42,78],[0,1],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
  const outro=interpolate(frame,[195,225],[0,1],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
  const imageScale=interpolate(frame,[0,240],[1.12,1.02]);
