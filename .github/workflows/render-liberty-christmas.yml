@@ -23,10 +23,10 @@ jobs:
         run: npm install
       - name: Stage approved brand assets for Remotion
         run: |
-          test -s public/liberty-office-hero.jpeg
+          test -s public/liberty-christmas-team.jpg
           test -s public/liberty-logo-light.png
           mkdir -p video-worker/public
-          cp public/liberty-office-hero.jpeg public/liberty-logo-light.png video-worker/public/
+          cp public/liberty-christmas-team.jpg public/liberty-logo-light.png video-worker/public/
       - name: Render Christmas greeting
         working-directory: video-worker
         run: npx remotion render src/index.ts LibertyChristmas out/liberty-christmas.mp4 --codec h264 --crf 18
